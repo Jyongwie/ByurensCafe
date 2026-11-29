@@ -114,8 +114,8 @@ export class Menu implements OnInit {
       productType: product.productType,
       categoryId: matchedCategory ? matchedCategory.id : (this.categories[0]?.id || ''),
       isAvailable: product.isAvailable,
-      variants: product.variant?.length
-        ? product.variant.map((v) => ({ ...v }))
+      variants: product.variants?.length
+        ? product.variants.map((v) => ({ ...v }))
         : [{ size: 'REGULAR', price: 25000, onSale: 25000, onSalePercent: 0, capital: 10000, isPromo: false }],
       addOnGroups: product.addOnGroups ? product.addOnGroups.map((g) => ({ ...g })) : []
     };

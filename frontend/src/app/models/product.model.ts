@@ -19,6 +19,10 @@ export interface ProductVariantResponse {
     id: string;
     size: string;
     price: number;
+    onSale: number;
+    onSalePercent: number;
+    capital: number;
+    isPromo: boolean;
 }
 
 export interface ProductVariantRequest {
@@ -37,8 +41,8 @@ export interface ProductResponse {
     productType: ProductType;
     categoryName: string;
     isAvailable: boolean;
-    variant?: ProductVariantRequest[];
-    addOnGroups?: AddOnGroupRequest[];
+    variants: ProductVariantResponse[];
+    addOnGroups: AddOnGroupRequest[];
 }
 
 export interface ProductRequest {
