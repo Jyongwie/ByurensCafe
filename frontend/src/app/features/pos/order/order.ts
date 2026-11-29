@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { VenueService } from '../../../core/services/venue.service';
 import { TableCafe } from '../../../models/venue.model';
 import { OrderRequest } from '../../../models/order.model';
-import { CategoryResponse } from '../../../models/product.model';
+import { CategoryResponse, ProductResponse } from '../../../models/product.model';
 import { ProductService } from '../../../core/services/product.service';
 
 type OrderTab = "current" | "history";
@@ -47,19 +47,22 @@ export class Order implements OnInit {
 
     this.productService.getCategories().subscribe(data => this.categories = data);
 
-    this.productService.getProducts().subscribe(products => {
+    this.productService.getProducts().subscribe((products: ProductResponse[]) => {
       this.menuItems = [];
-      products.forEach(p => {
-        p.variants.forEach(v => {
-          this.menuItems.push({
-            id: p.id,
-            variantId: v.id,
-            name: p.variants.length > 1 ? `${p.name} (${v.size})` : p.name,
-            price: v.price,
-            categoryLabel: p.category.label
-          })
-        })
-      })
+      products
+        .filter((p) => p.isAvailable)
+        .forEach((p) => {
+          const variants = p.variants ?? [];
+          variants.forEach((v) => {
+            this.menuItems.push({
+              id: p.id,
+              variantId: v.id,
+              name: variants.length > 1 ? `${p.name} (${v.size})` : p.name,
+              price: v.isPromo ? v.onSale : v.price,
+              categoryLabel: p.categoryName
+            });
+          });
+        });
       this.filterMenu();
     })
   }
